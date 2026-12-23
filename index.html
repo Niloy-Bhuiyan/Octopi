@@ -23,6 +23,13 @@
         <div class="hero-copy">
           <p class="hero-audience">For parents of young baseball players</p>
           <h1 id="pitch">One mistake shouldn’t cost the whole game.</h1>
+          <figure id="offer" class="vsl-frame">
+            <div class="vsl-player">
+              <img src="/media/vsl-poster.svg" width="1600" height="900" alt="X-ray of a baseball" fetchpriority="high">
+              <span class="vsl-play-mark" aria-hidden="true"></span>
+            </div>
+            <figcaption><strong>Coach Henri’s video preview</strong><span>Video placeholder</span></figcaption>
+          </figure>
           <p class="hero-intro">Coach Henri’s <strong>Confidence X-Ray</strong> helps you see what shakes your athlete’s confidence and decide what to work on first.</p>
           <div class="offer-window" data-deadline="2026-12-25T10:44:02.296761+00:00">
             <p class="countdown-label" id="offer-clock-label">Preview countdown</p>
@@ -37,18 +44,9 @@
           <p class="hero-offer-note" id="hero-offer-note">One payment covers the questionnaire and a 30-minute call with Coach Henri. Leave with a clear first step or get your $60 back.</p>
         </div>
       </div>
-      <img class="hero-portrait" src="/media/henri-hero.webp" width="844" height="1110" alt="Coach Henri" fetchpriority="high">
     </section>
 
     <section class="wrap offer-section">
-      <figure id="offer" class="vsl-frame">
-        <div class="vsl-player">
-          <img src="/media/henri.webp" width="780" height="780" alt="Coach Henri">
-          <span class="vsl-play-mark" aria-hidden="true"></span>
-        </div>
-        <figcaption><strong>Coach Henri’s video preview</strong><span>Video placeholder</span></figcaption>
-      </figure>
-
       <div class="product-section">
         <figure class="offer-art">
           <img src="/media/next-play-baseball.webp" width="760" height="950" alt="A baseball and glove next to Triple Play P3rformance’s Next Play coaching card" loading="lazy">
@@ -88,13 +86,12 @@
 
     <section class="wrap story-section">
       <div class="story-note" data-reveal>
-        <img src="/media/henri.webp" width="86" height="86" alt="" loading="lazy">
         <h2>The longest part of game day is the car ride home.</h2>
-        <p>The last out is made. The gear goes in the bag. You get three stoplights down the road before your athlete says a word. They’re still replaying the missed ground ball from the third inning.</p>
-        <p>Then you hear it from the back seat. “I’m just bad at baseball.” You want to help, but it’s hard to know if they’re ready to talk or need a minute.</p>
-        <h3>What happens between the mistake and the next play?</h3>
-        <p>On Tuesday at practice they made that play ten times. On Saturday, the error turns into a rushed throw and a tight at-bat. Henri looks at the first 90 seconds after a mistake to see whether they reset before the next pitch or carry it into the next inning.</p>
-        <p>Henri calls it sprained confidence. When an athlete is still recovering from the last mistake, the next one can feel bigger. Spotting that pattern gives you something specific to work on together.</p>
+        <div>
+          <p>You get three stoplights down the road before your athlete says a word. Then you hear it from the back seat.</p>
+          <blockquote>“I’m just bad at baseball.”</blockquote>
+          <p>Henri calls it sprained confidence. He looks at the first 90 seconds after a mistake to see whether they reset before the next pitch or carry it into the next inning.</p>
+        </div>
       </div>
     </section>
 
@@ -124,7 +121,6 @@
 
     <section id="how-it-works" class="callout">
       <div class="wrap callout-inner">
-        <img src="/media/henri-hero.webp" alt="" loading="lazy">
         <div data-reveal>
           <h2>What changes after the X-Ray?</h2>
           <p>You’ll know what might help at the next game and what to say on the next ride home.</p>
@@ -140,26 +136,22 @@
     <section class="wrap feature-section" aria-labelledby="pressure-title">
       <div class="pressure-intro">
         <h2 id="pressure-title" data-reveal>Where does confidence slip?</h2>
-        <p data-reveal>The questionnaire helps narrow down which of these six areas is getting in the way. Henri reviews your answers and talks through the pattern with you on the call. Select a point on the chart for an example.</p>
+        <p data-reveal>The questionnaire helps narrow down which of these six areas is getting in the way. Select one for an example.</p>
       </div>
       <div class="pressure-explorer" data-reveal>
         <figure class="pressure-visual" aria-labelledby="chart-title">
           <figcaption>
             <strong id="chart-title">Example pressure profile</strong>
-            <span>0–3 scale · Illustrative scores</span>
+            <span>More bars mean more pressure. Scores are illustrative.</span>
           </figcaption>
-          <div class="pressure-chart">
-            <canvas id="pressure-radar" aria-hidden="true"></canvas>
-            <div class="pressure-options" role="tablist" aria-label="Pressure points and example scores">
-              <button type="button" role="tab" id="tab-recovery" aria-selected="true" aria-controls="point-recovery" data-example="3">Mistake recovery</button>
-              <button type="button" role="tab" id="tab-gap" aria-selected="false" aria-controls="point-gap" data-example="2" tabindex="-1">Practice-to-game gap</button>
-              <button type="button" role="tab" id="tab-pressure" aria-selected="false" aria-controls="point-pressure" data-example="2" tabindex="-1">Pressure moments</button>
-              <button type="button" role="tab" id="tab-focus" aria-selected="false" aria-controls="point-focus" data-example="1" tabindex="-1">Focus</button>
-              <button type="button" role="tab" id="tab-self-talk" aria-selected="false" aria-controls="point-self-talk" data-example="2" tabindex="-1">Self-talk</button>
-              <button type="button" role="tab" id="tab-ride" aria-selected="false" aria-controls="point-ride" data-example="1" tabindex="-1">The ride home</button>
-            </div>
+          <div class="pressure-options" role="tablist" aria-orientation="vertical" aria-label="Pressure points and example scores">
+            <button type="button" role="tab" id="tab-recovery" aria-selected="true" aria-controls="point-recovery" data-example="3">Mistake recovery</button>
+            <button type="button" role="tab" id="tab-gap" aria-selected="false" aria-controls="point-gap" data-example="2" tabindex="-1">Practice-to-game gap</button>
+            <button type="button" role="tab" id="tab-pressure" aria-selected="false" aria-controls="point-pressure" data-example="2" tabindex="-1">Pressure moments</button>
+            <button type="button" role="tab" id="tab-focus" aria-selected="false" aria-controls="point-focus" data-example="1" tabindex="-1">Focus</button>
+            <button type="button" role="tab" id="tab-self-talk" aria-selected="false" aria-controls="point-self-talk" data-example="2" tabindex="-1">Self-talk</button>
+            <button type="button" role="tab" id="tab-ride" aria-selected="false" aria-controls="point-ride" data-example="1" tabindex="-1">The ride home</button>
           </div>
-          <p class="pressure-scale"><span aria-hidden="true"></span>Farther out means more pressure in this example.</p>
         </figure>
         <div class="pressure-panels">
           <p class="pressure-score">Example score <strong id="pressure-score">3 / 3</strong></p>
@@ -251,7 +243,7 @@
           <a class="button primary" href="/checkout">Start my athlete’s X-Ray <span class="arrow" aria-hidden="true"></span></a>
           <p>I look forward to talking with you. <strong>— Coach Henri</strong></p>
         </div>
-        <img src="/media/henri-hero.webp" alt="" loading="lazy">
+        <img src="/media/henri-hero.webp" width="844" height="1110" alt="Coach Henri" loading="lazy">
       </div>
     </section>
     <aside class="mobile-checkout" aria-label="Quick checkout" hidden>

@@ -61,84 +61,9 @@ if (Number.isFinite(cutoff)) {
 }
 
 const pressureTabs = [...home.querySelectorAll(".pressure-options [role=tab]")];
-const radar = document.querySelector("#pressure-radar");
-const radarContext = radar.getContext("2d");
 const sampleScore = document.querySelector("#pressure-score");
 const pressureScores = pressureTabs.map((tab) => Number(tab.dataset.example));
 const maxPressureScore = 3;
-let activePoint = 0;
-
-function drawPressureChart() {
-  const { width, height } = radar.getBoundingClientRect();
-  if (!width || !height || !radarContext) return;
-  const pixelRatio = window.devicePixelRatio || 1;
-  radar.width = Math.round(width * pixelRatio);
-  radar.height = Math.round(height * pixelRatio);
-  radarContext.scale(pixelRatio, pixelRatio);
-
-  const centerX = width / 2;
-  const centerY = height / 2;
-  const radius = Math.min(width * 0.265, height * 0.315);
-  const theme = getComputedStyle(radar);
-  const chartGrid = theme.getPropertyValue("--chart-grid").trim();
-  const chartStroke = theme.getPropertyValue("--chart-stroke").trim();
-  const chartFill = theme.getPropertyValue("--chart-fill").trim();
-  const surface = theme.getPropertyValue("--soft").trim();
-  const chartText = theme.getPropertyValue("--ink").trim();
-
-  function point(index, score) {
-    const angle = index * (2 * Math.PI / pressureTabs.length) - Math.PI / 2;
-    const length = radius * score / maxPressureScore;
-    return [centerX + Math.cos(angle) * length, centerY + Math.sin(angle) * length];
-  }
-
-  function trace(scores) {
-    radarContext.beginPath();
-    radarContext.moveTo(...point(0, scores[0]));
-    for (let index = 1; index < scores.length; index++) {
-      radarContext.lineTo(...point(index, scores[index]));
-    }
-    radarContext.closePath();
-  }
-
-  radarContext.strokeStyle = chartGrid;
-  for (let level = 1; level <= maxPressureScore; level++) {
-    trace(pressureScores.map(() => level));
-    radarContext.stroke();
-  }
-  pressureTabs.forEach((_, index) => {
-    radarContext.beginPath();
-    radarContext.moveTo(centerX, centerY);
-    radarContext.lineTo(...point(index, maxPressureScore));
-    radarContext.stroke();
-  });
-
-  trace(pressureScores);
-  radarContext.fillStyle = chartFill;
-  radarContext.fill();
-  radarContext.strokeStyle = chartStroke;
-  radarContext.lineWidth = 2;
-  radarContext.stroke();
-  pressureScores.forEach((score, index) => {
-    radarContext.beginPath();
-    radarContext.arc(...point(index, score), index === activePoint ? 6 : 3.5, 0, 2 * Math.PI);
-    radarContext.fillStyle = index === activePoint ? chartStroke : surface;
-    radarContext.fill();
-    radarContext.stroke();
-  });
-
-  radarContext.font = "600 11px sans-serif";
-  radarContext.textBaseline = "middle";
-  radarContext.fillStyle = chartText;
-  radarContext.strokeStyle = surface;
-  radarContext.lineWidth = 3;
-  for (let level = 0; level <= maxPressureScore; level++) {
-    const [x, y] = point(0, level);
-    radarContext.strokeText(String(level), x + 10, y);
-    radarContext.fillText(String(level), x + 10, y);
-  }
-}
-
 function selectPressureTab(selected) {
   for (const tab of pressureTabs) {
     const active = tab === selected;
@@ -146,9 +71,7 @@ function selectPressureTab(selected) {
     tab.tabIndex = active ? 0 : -1;
     document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
   }
-  activePoint = pressureTabs.indexOf(selected);
-  sampleScore.textContent = `${pressureScores[activePoint]} / ${maxPressureScore}`;
-  drawPressureChart();
+  sampleScore.textContent = `${selected.dataset.example} / ${maxPressureScore}`;
 }
 
 pressureTabs.forEach((tab, index) => {
@@ -171,11 +94,6 @@ pressureTabs.forEach((tab, index) => {
     next.focus();
   });
 });
-
-drawPressureChart();
-if ("ResizeObserver" in window) {
-  new ResizeObserver(drawPressureChart).observe(radar);
-}
 
 if (typeof IntersectionObserver === "function") {
   const revealThreshold = 0.3;
